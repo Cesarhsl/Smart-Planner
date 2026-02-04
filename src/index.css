@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart Priority Planner Design System
+   Modern, clean, productivity-focused with warm neutrals and sophisticated accents
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - Warm neutral background */
+    --background: 40 20% 98%;
+    --foreground: 220 25% 12%;
+
+    /* Cards - Slightly elevated surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+
+    /* Popover/Modal */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+
+    /* Primary - Sophisticated Teal */
+    --primary: 180 45% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Warm Gray */
+    --secondary: 40 10% 94%;
+    --secondary-foreground: 220 15% 25%;
+
+    /* Muted - Subtle backgrounds */
+    --muted: 40 10% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Warm Amber for highlights */
+    --accent: 35 90% 55%;
+    --accent-foreground: 35 90% 15%;
+
+    /* Destructive - Warm Red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Priority colors */
+    --priority-critical: 0 85% 55%;
+    --priority-high: 25 95% 53%;
+    --priority-medium: 45 93% 47%;
+    --priority-low: 142 71% 45%;
+    --priority-minimal: 200 18% 60%;
+
+    /* Status colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 38 92% 15%;
+    --info: 200 85% 50%;
+    --info-foreground: 0 0% 100%;
+
+    /* Conflict indicator */
+    --conflict: 25 95% 53%;
+    --conflict-muted: 25 60% 90%;
+
+    /* Border and inputs */
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 180 45% 35%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 220 20% 14%;
+    --sidebar-foreground: 220 10% 85%;
+    --sidebar-primary: 180 45% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 22%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 180 45% 50%;
+
+    /* Timeline */
+    --timeline-line: 220 15% 85%;
+    --timeline-now: 0 85% 55%;
+
+    /* Shadows as CSS variables */
+    --shadow-sm: 0 1px 2px 0 hsl(220 25% 12% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 25% 12% / 0.07), 0 2px 4px -2px hsl(220 25% 12% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(220 25% 12% / 0.08), 0 4px 6px -4px hsl(220 25% 12% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(220 25% 12% / 0.1), 0 8px 10px -6px hsl(220 25% 12% / 0.05);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(180 45% 35%), hsl(180 50% 45%));
+    --gradient-accent: linear-gradient(135deg, hsl(35 90% 55%), hsl(45 93% 55%));
+    --gradient-sidebar: linear-gradient(180deg, hsl(220 20% 14%), hsl(220 25% 10%));
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 40 10% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 40 10% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 40 10% 95%;
+
+    --primary: 180 50% 50%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 40 10% 90%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 35 90% 55%;
+    --accent-foreground: 35 90% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 180 50% 50%;
+
+    --sidebar-background: 220 25% 6%;
+    --sidebar-foreground: 220 10% 85%;
+    --sidebar-primary: 180 50% 55%;
+    --sidebar-primary-foreground: 220 25% 8%;
+    --sidebar-accent: 220 20% 15%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 12%;
+    --sidebar-ring: 180 50% 55%;
+
+    --timeline-line: 220 15% 25%;
+    --conflict-muted: 25 50% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+}
+
+@layer components {
+  /* Widget Card styling */
+  .widget-card {
+    @apply bg-card rounded-xl p-4 shadow-md border border-border/50 transition-all duration-200;
+  }
+
+  .widget-card:hover {
+    @apply shadow-lg;
+  }
+
+  /* Priority badge variants */
+  .priority-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .priority-critical {
+    @apply bg-[hsl(var(--priority-critical)/0.15)] text-[hsl(var(--priority-critical))];
+  }
+
+  .priority-high {
+    @apply bg-[hsl(var(--priority-high)/0.15)] text-[hsl(var(--priority-high))];
+  }
+
+  .priority-medium {
+    @apply bg-[hsl(var(--priority-medium)/0.15)] text-[hsl(var(--priority-medium))] dark:text-[hsl(var(--priority-medium)/0.9)];
+  }
+
+  .priority-low {
+    @apply bg-[hsl(var(--priority-low)/0.15)] text-[hsl(var(--priority-low))];
+  }
+
+  .priority-minimal {
+    @apply bg-[hsl(var(--priority-minimal)/0.15)] text-[hsl(var(--priority-minimal))];
+  }
+
+  /* Conflict badge */
+  .conflict-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[hsl(var(--conflict)/0.15)] text-[hsl(var(--conflict))];
+  }
+
+  .conflict-ack {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  /* Timeline styling */
+  .timeline-slot {
+    @apply relative pl-4 border-l-2 border-[hsl(var(--timeline-line))];
+  }
+
+  .timeline-slot::before {
+    content: '';
+    @apply absolute left-[-5px] top-1 w-2 h-2 rounded-full bg-border;
+  }
+
+  .timeline-slot.has-task::before {
+    @apply bg-primary;
+  }
+
+  .timeline-slot.is-now::before {
+    @apply bg-[hsl(var(--timeline-now))] animate-pulse;
+  }
+
+  /* Task card */
+  .task-card {
+    @apply bg-card rounded-lg p-3 shadow-sm border border-border/50 transition-all duration-200 cursor-pointer;
+  }
+
+  .task-card:hover {
+    @apply shadow-md border-border;
+  }
+
+  .task-card.has-conflict:not(.conflict-ack) {
+    @apply border-l-4 border-l-[hsl(var(--conflict))];
+  }
+
+  .task-card.conflict-ack {
+    @apply border-l-4 border-l-muted-foreground/30;
+  }
+
+  /* Glass effect for floating elements */
+  .glass {
+    @apply bg-background/80 backdrop-blur-md;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-[hsl(180_50%_50%)];
+  }
+
+  /* Icon button */
+  .icon-btn {
+    @apply p-2 rounded-lg hover:bg-muted transition-colors;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors;
+  }
+
+  .nav-item.active {
+    @apply bg-sidebar-primary text-sidebar-primary-foreground;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-slide-in {
+    animation: slideIn 0.2s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.15s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
